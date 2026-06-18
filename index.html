@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>GESTURE SQUADRON // Neural Shooter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div class="machine">
+  <div class="cabinet">
+    <div class="marquee">GESTURE <b>SQUADRON</b></div>
+    <div class="screen-wrap">
+      <canvas id="game" width="256" height="320"></canvas>
+      <div class="crt"></div>
+      <div class="overlay" id="ovLoad">
+        <div class="logo"><span class="l1">GESTURE</span><span class="l2">SQUADRON</span></div>
+        <div class="sub">BOOTING NEURAL CORE</div>
+        <div class="barload"><i id="loadBar"></i></div>
+        <div class="tiny" id="loadMsg">initializing tensorflow...</div>
+      </div>
+      <div class="overlay hidden" id="ovTitle">
+        <div class="logo"><span class="l1">GESTURE</span><span class="l2">SQUADRON</span></div>
+        <div class="sub" style="color:var(--yellow)">3 SECTORS &middot; 3 BOSSES</div>
+        <div class="tiny" id="titleHint">strike a pose to test your gestures &rarr;</div>
+        <div class="row">
+          <button class="btn cyan" id="btnCam">Enable Camera</button>
+          <button class="btn ghost sm" id="btnKb">Keyboard Only</button>
+        </div>
+        <button class="btn mag blink" id="btnStart" disabled style="opacity:.4">Press Start</button>
+        <div class="tiny" id="camErr"></div>
+      </div>
+      <div class="overlay hidden" id="ovPause">
+        <div class="logo"><span class="l1" style="font-size:16px">PAUSED</span></div>
+        <button class="btn cyan" id="btnResume">Resume</button>
+        <button class="btn ghost sm" id="btnQuit">Quit To Title</button>
+      </div>
+      <div class="overlay hidden" id="ovMsg">
+        <div class="logo"><span class="l1" id="msgBig" style="font-size:16px"></span>
+          <span class="l2" id="msgSmall" style="font-size:10px"></span></div>
+        <div class="tiny" id="msgTiny"></div>
+      </div>
+      <div class="overlay hidden" id="ovEnd">
+        <div class="logo"><span class="l1" id="endBig" style="font-size:18px">GAME OVER</span></div>
+        <div class="sub" id="endScore">SCORE 0</div>
+        <button class="btn cyan" id="btnRetry">Play Again</button>
+      </div>
+    </div>
+  </div>
+  <div class="hud">
+    <div class="card">
+      <h3>STATUS &middot; <span id="modePill" class="modepill kb">KEYBOARD</span></h3>
+      <div class="stat-grid">
+        <div class="stat">SCORE<b class="score" id="uiScore">0</b></div>
+        <div class="stat">HI-SCORE<b class="hi" id="uiHi">0</b></div>
+        <div class="stat">SECTOR<b id="uiStage">1 / 3</b></div>
+        <div class="stat">SHIPS<div class="lives" id="uiLives"></div></div>
+      </div>
+      <div class="stat" style="margin-top:10px">SHIELD
+        <div class="meter" id="shieldMeter"><i id="shieldFill"></i></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>NEURAL LINK</h3>
+      <div class="neural">
+        <div class="camwrap">
+          <video id="cam" autoplay playsinline muted></video>
+          <span class="dot" id="camDot"></span>
+          <span class="lbl" id="camLbl">OFFLINE</span>
+        </div>
+        <div class="bars" id="bars">
+          <div class="gb" data-k="shoot"><span class="name">SHOOT</span><div class="track"><i></i></div></div>
+          <div class="gb" data-k="block"><span class="name">BLOCK</span><div class="track"><i></i></div></div>
+          <div class="gb" data-k="left"><span class="name">LEFT</span><div class="track"><i></i></div></div>
+          <div class="gb" data-k="right"><span class="name">RIGHT</span><div class="track"><i></i></div></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px;justify-content:flex-start">
+        <button class="btn ghost sm" id="btnFlip">Mirror: ON</button>
+        <button class="btn ghost sm" id="btnSwap">Use Keyboard</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>CONTROLS</h3>
+      <div class="legend">
+        <b style="color:var(--green)">LEFT / RIGHT</b> &mdash; strafe your fighter<br>
+        <b style="color:var(--red)">SHOOT</b> &mdash; press to fire<br>
+        <b style="color:var(--cyan)">BLOCK</b> &mdash; raise energy shield (has cooldown)<br>
+        <hr style="border-color:var(--line);margin:8px 0">
+        KEYS: <span class="keycap">&larr;</span><span class="keycap">&rarr;</span> move &nbsp;
+        <span class="keycap">SPACE</span> shoot &nbsp; <span class="keycap">SHIFT</span> shield<br>
+        <span class="keycap">P</span> pause &nbsp; <span class="keycap">M</span> music &nbsp; <span class="keycap">N</span> sfx
+      </div>
+      <div class="row" style="margin-top:10px;justify-content:flex-start">
+        <button class="btn ghost sm" id="btnMusic">Music: OFF</button>
+        <button class="btn ghost sm" id="btnSfx">SFX: ON</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
